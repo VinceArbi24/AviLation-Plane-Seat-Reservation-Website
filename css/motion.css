@@ -1,0 +1,219 @@
+/* ==========================================================================
+   AviLation: css/motion.css
+   Motion layer. Link it AFTER css/style.css on every page:
+     <link rel="stylesheet" href="css/motion.css">
+   One big moment (the plane sweep between pages), plus motion that answers
+   a click: ripples, a plane taking off from buttons, seats that respond.
+   ========================================================================== */
+:root {
+  --mo-cover: linear-gradient(120deg, #1E1F22 0%, #262A63 45%, #5865F2 100%);
+  --mo-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Page sweep: a plane drags a blurple curtain across the screen ---------- */
+html.mo-arriving::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: var(--mo-cover);
+}
+.mo-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: var(--mo-cover);
+  pointer-events: none;
+}
+.mo-fly {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  z-index: 99999;
+  width: 64px;
+  height: 50px;
+  color: #fff;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(137, 149, 255, .9));
+}
+.mo-fly svg { display: block; width: 100%; height: 100%; }
+.mo-fly::after {               /* contrail */
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 260px;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85));
+}
+
+/* ---------- Buttons: lift, shine, ripple, takeoff ---------- */
+.btn, button[type="submit"], .hero-buttons a, .account-links a, .login a,
+.booking-cancel, #planeBody .seat {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn, button[type="submit"], .hero-buttons a, .account-links a, .login a {
+  transition: background .2s, border-color .2s, color .2s, box-shadow .25s,
+              transform .2s var(--mo-ease);
+}
+.btn:hover, button[type="submit"]:hover, .hero-buttons a:hover,
+.account-links a:hover, .login a:hover {
+  transform: translateY(-2px);
+}
+.btn:hover, button[type="submit"]:hover, .hero-buttons a:first-child:hover,
+.account-links a:last-child:hover, .login a:last-child:hover {
+  box-shadow: 0 10px 26px -6px rgba(88, 101, 242, .7);
+}
+.btn:active, button[type="submit"]:active { transform: translateY(0) scale(.98); }
+
+.btn::after, button[type="submit"]::after {      /* shine that crosses on hover */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .7s var(--mo-ease);
+  pointer-events: none;
+}
+.btn:hover::after, button[type="submit"]:hover::after { transform: translateX(120%); }
+.btn:disabled::after, button[type="submit"]:disabled::after { display: none; }
+
+.mo-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .35);
+  transform: scale(0);
+  animation: moRipple .65s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes moRipple { to { transform: scale(1); opacity: 0; } }
+
+.mo-jet {                      /* small plane that takes off from a clicked button */
+  position: fixed;
+  z-index: 9999;
+  width: 26px;
+  height: 20px;
+  margin: -10px 0 0 -13px;
+  color: #fff;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px #8995FF);
+}
+.mo-jet svg { display: block; width: 100%; height: 100%; }
+.mo-jet::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 90px;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, #8995FF);
+}
+
+/* ---------- Seats: respond to the person's choice ---------- */
+#planeBody .seat {
+  transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), background .2s,
+              border-color .2s, color .2s, box-shadow .25s;
+}
+#planeBody .seat:not(.taken):not(:disabled):hover { transform: translateY(-3px) scale(1.08); }
+#planeBody .seat.selected {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 0 0 3px rgba(88, 101, 242, .3), 0 8px 18px -4px rgba(88, 101, 242, .7);
+}
+/* The cabin fills in once, front to back, when the map first draws */
+#planeBody.mo-seats-in .seat {
+  animation: moSeat .55s cubic-bezier(.2, .9, .3, 1.25) calc(var(--i, 0) * 10ms) backwards;
+}
+@keyframes moSeat { from { opacity: 0; transform: translateY(14px) scale(.4); } }
+
+/* ---------- Feedback ---------- */
+.msg:not(:empty) { animation: moMsg .45s var(--mo-ease); }
+.msg.error:not(:empty), .msg.err:not(:empty) {
+  animation: moMsg .45s var(--mo-ease), moShake .5s .1s;
+}
+@keyframes moMsg { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes moShake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+#bookingHistory > .booking-card { animation: moCard .6s var(--mo-ease) backwards; }
+@keyframes moCard { from { opacity: 0; transform: translateY(24px); } }
+
+.step.active .num { animation: moPulse 1.6s 2; }   /* points at where you are, twice */
+@keyframes moPulse {
+  0% { box-shadow: 0 0 0 0 rgba(88, 101, 242, .6); }
+  70%, 100% { box-shadow: 0 0 0 12px rgba(88, 101, 242, 0); }
+}
+
+label { transition: color .2s; }
+.form-group:focus-within label { color: var(--periwinkle); }
+
+/* ---------- Header and navigation ---------- */
+.site-header, .header { transition: background .3s, box-shadow .3s; }
+.site-header.mo-scrolled, .header.mo-scrolled {
+  background: rgba(30, 31, 34, .8);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .6);
+}
+.main-nav a, .navigation a { position: relative; }
+.main-nav a::after, .navigation a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--periwinkle);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--mo-ease);
+}
+.main-nav a:hover::after, .navigation a:hover::after, .main-nav a.active::after { transform: scaleX(1); }
+.brand svg { transition: transform .4s var(--mo-ease); }
+.brand:hover svg { transform: translateX(4px) rotate(-10deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-ripple, .mo-jet, .mo-curtain, .mo-fly, html.mo-arriving::before { display: none; }
+}
+
+/* ---------- Added for the original project: boarding pass, globe card, headline, password toggle ---------- */
+.mo-ln { display: block; overflow: hidden; padding-bottom: .08em; }
+.mo-ln > span { display: block; transform: translateY(110%); animation: moRise .9s var(--mo-ease) forwards; }
+@keyframes moRise { to { transform: none; } }
+
+.mo-card {
+  position: absolute; left: 0; top: 0; z-index: 3; width: min(250px, 46%); padding: 14px 18px;
+  background: var(--charcoal); border: 1px solid var(--line); border-radius: 16px;
+  opacity: 0; transform: translateY(-12px); pointer-events: none;
+  transition: opacity .4s, transform .5s var(--mo-ease);
+}
+.mo-card.show { opacity: 1; transform: none; pointer-events: auto; }
+.mo-card h3 { font-size: 26px; margin: 2px 0 4px; }
+.mo-card p { font-size: 13px; color: var(--muted); }
+.mo-card p:first-child { color: var(--periwinkle); }
+.mo-card .btn { margin-top: 10px; width: 100%; padding: 10px 18px; font-size: 15px; }
+
+.form-group { position: relative; }
+input[type="password"] { padding-right: 72px; }
+.pw-toggle {
+  position: absolute; right: 8px; bottom: 7px; padding: 6px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); font: 600 13px var(--font-body); cursor: pointer;
+}
+.pw-toggle:hover { color: var(--text); background: var(--raised); }
+
+/* boarding pass: perforation with notches, and a slide-away cancel */
+.booking-card { transition: transform .45s cubic-bezier(.6, 0, .4, 1), opacity .45s; }
+.booking-card.mo-gone { transform: translateX(80px) rotate(2deg); opacity: 0; }
+#bookingHistory > .booking-card .booking-meta { position: relative; border-top: 2px dashed var(--line-strong); margin-top: 26px; padding-top: 24px; }
+.booking-meta::before, .booking-meta::after {
+  content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--midnight); border: 1px solid var(--line);
+}
+.booking-meta::before { left: -40px; }
+.booking-meta::after { right: -40px; }
+@media (max-width: 640px) { .booking-meta::before, .booking-meta::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mo-ln > span { transform: none; animation: none; } }
