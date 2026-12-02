@@ -1,87 +1,59 @@
-/* ==========================================================================
-   AviLation: js/booking.js
-   booking.html: checks the trip form, saves it, then opens seats.html.
-   Needs js/common.js loaded first.
-   ========================================================================== */
+/* AviLation: js/booking.js
+   booking.html: pick cities from the dropdown, search, choose a direct or connecting
+   flight, then continue to seat selection. Needs js/flights.js first. */
 (function () {
   'use strict';
+  var F = window.AviFlights, form = document.getElementById('bookingForm');
+  if (!form || !F) { return; }
+  function $(id) { return document.getElementById(id); }
+  function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  var fromI = $('from'), toI = $('to'), dateI = $('departDate'), paxI = $('passengers'), cabinI = $('cabin'), msg = $('bookingMsg');
+  var btn = form.querySelector('button[type="submit"]'), box = document.createElement('div'), opts = [], step = 0;
+  function say(t, type) { msg.className = 'msg ' + type; msg.textContent = ''; void msg.offsetWidth; msg.textContent = t; }
+  function clear() { msg.className = 'msg'; msg.textContent = ''; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function reset() { step = 0; box.hidden = true; box.innerHTML = ''; btn.textContent = 'Search flights'; btn.disabled = false; }
+  box.className = 'flight-options'; box.hidden = true; box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-label', 'Available flights'); form.insertBefore(box, btn);
 
-  var AL = window.AviLation;
-  var form = document.getElementById('bookingForm');
-  if (!form || !AL) { return; }
+  dateI.min = today();
+  var pre = read('aviliation_prefill', null), src = pre || read('aviliation_booking', null);
+  if (pre) { try { localStorage.removeItem('aviliation_prefill'); } catch (e) {} }
+  if (src) {
+    var a0 = F.find(src.from), b0 = F.find(src.to);
+    fromI.value = a0 ? F.label(a0) : (src.from || ''); toI.value = b0 ? F.label(b0) : (src.to || '');
+    dateI.value = src.date || ''; paxI.value = src.passengers || 1; if (src.cabin) { cabinI.value = src.cabin; }
+  }
+  if (!fromI.value) { fromI.value = F.label(F.byCode('MNL')); } /* Manila is the home hub when nothing was chosen */
+  btn.textContent = 'Search flights';
+  [fromI, toI, dateI, paxI, cabinI].forEach(function (el) { el.addEventListener('input', reset); el.addEventListener('change', reset); });
 
-  var fromInput = document.getElementById('from');
-  var toInput = document.getElementById('to');
-  var dateInput = document.getElementById('departDate');
-  var paxInput = document.getElementById('passengers');
-  var cabinInput = document.getElementById('cabin');
-  var msg = document.getElementById('bookingMsg');
-
-  /* No dates in the past */
-  dateInput.min = AL.todayISO();
-
-  /* Come back to a half-finished trip */
-  var draft = AL.read(AL.KEYS.draft, null);
-  if (draft) {
-    fromInput.value = draft.from || '';
-    toInput.value = draft.to || '';
-    dateInput.value = draft.date || '';
-    paxInput.value = draft.passengers || 1;
-    cabinInput.value = draft.cabin || 'Economy';
+  function render(a, b) {
+    box.innerHTML = opts.map(function (o, i) {
+      return '<label class="fopt"><input type="radio" name="fopt" value="' + i + '"' + (i === 0 ? ' checked' : '') + '><span class="fopt-main"><b>' + o.text + '</b><small>' + o.path + (o.lay ? ' · layover ' + F.dur(o.lay) : '') + '</small></span><span class="fopt-time">' + F.dur(o.min) + '</span></label>';
+    }).join('');
+    box.hidden = false;
   }
 
-  /* Trip typed on the home page (js/globe.js saves it there) */
-  var prefill = AL.read('aviliation_prefill', null);
-  if (prefill && !draft) {
-    fromInput.value = prefill.from || '';
-    toInput.value = prefill.to || '';
-    dateInput.value = prefill.date || '';
-    paxInput.value = prefill.passengers || 1;
-  }
-  if (prefill) { AL.remove('aviliation_prefill'); }
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    AL.clearMessage(msg);
-
-    var from = fromInput.value.trim();
-    var to = toInput.value.trim();
-    var date = dateInput.value;
-    var passengers = parseInt(paxInput.value, 10);
-    var cabin = cabinInput.value;
-
-    if (!from || !to) {
-      AL.showMessage(msg, 'error', 'Enter where you are leaving from and where you are going.');
-      return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); clear();
+    var a = F.find(fromI.value), b = F.find(toI.value), date = dateI.value, n = parseInt(paxI.value, 10);
+    if (!a || !b) { return say('Pick both cities from the dropdown list.', 'error'); }
+    if (a === b) { return say('Departure and destination are the same. Choose two different places.', 'error'); }
+    if (!date) { return say('Pick a departure date.', 'error'); }
+    if (date < today()) { return say('That date has passed. Pick today or a later date.', 'error'); }
+    if (!(n >= 1 && n <= 9)) { return say('Passengers must be between 1 and 9.', 'error'); }
+    if (!step) {
+      opts = F.options(a, b); render(a, b); step = 1; btn.textContent = 'Continue to seat selection';
+      return say(opts.length > 1 ? opts.length + ' flights found. Choose one, then continue.' : '1 flight found. Check it, then continue.', 'success');
     }
-    if (AL.codeFromPlace(from) === AL.codeFromPlace(to)) {
-      AL.showMessage(msg, 'error', 'The departure and destination are the same. Choose two different places.');
-      return;
+    var o = opts[+(form.querySelector('input[name="fopt"]:checked') || { value: 0 }).value], key = [a.code, b.code, date, cabinI.value].join('|').toLowerCase(), trips = read('aviliation_trips', {});
+    trips[key] = { text: o.text, dur: F.dur(o.min), path: o.path };
+    write('aviliation_trips', trips);
+    if (!write('aviliation_booking', { from: F.label(a), to: F.label(b), fromCode: a.code, toCode: b.code, date: date, passengers: n, cabin: cabinI.value, itinerary: o.text, via: o.via, stops: o.stops, duration: F.dur(o.min) })) {
+      return say('Your browser would not save the trip. Check that storage is not blocked.', 'error');
     }
-    if (!date) {
-      AL.showMessage(msg, 'error', 'Pick a departure date.');
-      return;
-    }
-    if (date < AL.todayISO()) {
-      AL.showMessage(msg, 'error', 'The departure date has passed. Pick today or a later date.');
-      return;
-    }
-    if (!(passengers >= 1 && passengers <= 9)) {
-      AL.showMessage(msg, 'error', 'Passengers must be between 1 and 9.');
-      return;
-    }
-
-    AL.write(AL.KEYS.draft, {
-      from: from,
-      to: to,
-      fromCode: AL.codeFromPlace(from),
-      toCode: AL.codeFromPlace(to),
-      date: date,
-      passengers: passengers,
-      cabin: cabin
-    });
-
-    AL.showMessage(msg, 'success', 'Trip saved. Opening seat selection...');
-    window.location.href = 'seats.html';
+    btn.disabled = true; say('Trip saved. Opening seat selection...', 'success');
+    if (window.aviGo) { window.aviGo('seats.html'); } else { window.location.href = 'seats.html'; }
   });
 })();

@@ -176,51 +176,51 @@
 })();
 
 /* ==========================================================================
-   Extras for the original project (same file, second block):
-   headline reveal, destination card for the globe, working Explore links,
-   password show/hide, slide-away cancel, and a guard against double reserving.
-   Nothing here replaces your own scripts; it only listens to them.
+   Site-wide extras: signed-in header, logo link, headline reveal, destination card,
+   Explore links, password show/hide, double-reserve guard, route info on seats and
+   history, slide-away cancel. It listens to your scripts and does not replace them.
    ========================================================================== */
 (function () {
   'use strict';
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var F; /* set when the page is ready, because flights.js loads after this file */
   function ready(fn) { if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', fn); } else { fn(); } }
   function go(u) { if (window.aviGo) { window.aviGo(u); } else { window.location.href = u; } }
-  function count() { try { return JSON.parse(localStorage.getItem('aviliation_history') || '[]').length; } catch (e) { return 0; } }
-
-  var CITY = { MNL:['Manila','Philippines',120.98,14.6], CEB:['Cebu','Philippines',123.95,10.31], SIN:['Singapore','',103.82,1.35], NRT:['Tokyo','Japan',139.69,35.68], ICN:['Seoul','South Korea',126.98,37.57], HKG:['Hong Kong','',114.17,22.32], BKK:['Bangkok','Thailand',100.5,13.75], KUL:['Kuala Lumpur','Malaysia',101.69,3.14], TPE:['Taipei','Taiwan',121.56,25.03], SYD:['Sydney','Australia',151.21,-33.87], DXB:['Dubai','UAE',55.3,25.2], CDG:['Paris','France',2.35,48.86], LHR:['London','United Kingdom',-0.12,51.5], JFK:['New York','USA',-74,40.71], LAX:['Los Angeles','USA',-118.24,34.05] };
-  function lookup(text) {
-    var t = (text || '').toLowerCase().trim(), m = /\(([a-z]{3})\)/.exec(t), k;
-    if (m && CITY[m[1].toUpperCase()]) { return [m[1].toUpperCase()].concat(CITY[m[1].toUpperCase()]); }
-    if (t.length >= 3) { for (k in CITY) { if (CITY[k][0].toLowerCase().indexOf(t) === 0) { return [k].concat(CITY[k]); } } }
-    return null;
-  }
-  function km(a, b) {
-    var r = Math.PI / 180, c = Math.sin(a[4] * r) * Math.sin(b[4] * r) + Math.cos(a[4] * r) * Math.cos(b[4] * r) * Math.cos((b[3] - a[3]) * r);
-    return Math.round(Math.acos(Math.max(-1, Math.min(1, c))) * 6371 / 10) * 10;
-  }
-  var PLACE = { 'Manila':'Manila, Philippines (MNL)', 'Cebu':'Mactan, Cebu, Philippines (CEB)', 'Davao':'Davao, Philippines (DVO)', 'Boracay':'Boracay, Philippines (MPH)', 'Bohol':'Bohol, Philippines (TAG)', 'Iloilo':'Iloilo, Philippines (ILO)', 'Japan':'Tokyo, Japan (NRT)', 'South Korea':'Seoul, South Korea (ICN)', 'Singapore':'Singapore (SIN)', 'Thailand':'Bangkok, Thailand (BKK)', 'Hong Kong':'Hong Kong (HKG)', 'Taiwan':'Taipei, Taiwan (TPE)', 'Malaysia':'Malaysia (KUL)', 'Australia':'Sydney, Australia (SYD)', 'New Zealand':'Auckland, New Zealand (AKL)', 'Papua New Guinea':'Port Moresby, Papua New Guinea (POM)', 'Palau':'Palau (ROR)', 'Saipan':'Saipan (SPN)', 'United States':'New York, USA (JFK)', 'Canada':'Toronto, Canada (YYZ)', 'Qatar':'Doha, Qatar (DOH)', 'Saudi Arabia':'Riyadh, Saudi Arabia (RUH)', 'United Arab Emirates':'Dubai, UAE (DXB)' };
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function rd(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function count() { return rd('aviliation_history', []).length; }
+  var me = rd('aviliation_session', null), page = window.location.pathname.split('/').pop() || 'index.html';
+  if (me && (page === 'login.html' || page === 'signup.html')) { window.location.replace('index.html'); return; }
 
   ready(function () {
-    /* headline: each line rises into place */
-    var h1 = document.querySelector('.hero-content h1');
-    if (h1 && !reduce) {
-      h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i).map(function (l, i) { return '<span class="mo-ln"><span style="animation-delay:' + (0.15 + i * 0.12).toFixed(2) + 's">' + l.trim() + '</span></span>'; }).join('');
+    F = window.AviFlights;
+    /* logo always goes home; signed-in header shows your name and Log out instead of Log in / Sign up */
+    $$('a.brand').forEach(function (a) { a.setAttribute('href', 'index.html'); });
+    var hdr = document.querySelector('.site-header .header-inner') || document.querySelector('header.header');
+    if (me && hdr) {
+      $$('a[href="login.html"], a[href="signup.html"], #userChip, .user-chip, .account-links, .login', hdr).forEach(function (n) { n.remove(); });
+      var acct = document.createElement('div'); acct.className = 'account-links';
+      acct.innerHTML = '<span class="user-chip"></span><a href="index.html" id="moLogout">Log out</a>';
+      acct.firstChild.textContent = (me.fullname || me.username || 'Account').split(' ')[0]; hdr.appendChild(acct);
+      document.getElementById('moLogout').addEventListener('click', function () { try { localStorage.removeItem('aviliation_session'); } catch (x) {} });
     }
 
-    /* globe: a destination card that follows your chip clicks and the "To" box */
+    var h1 = document.querySelector('.hero-content h1');
+    if (h1 && !reduce) { h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i).map(function (l, i) { return '<span class="mo-ln"><span style="animation-delay:' + (0.15 + i * 0.12).toFixed(2) + 's">' + l.trim() + '</span></span>'; }).join(''); }
+
+    /* globe: destination card that follows the chips and the To box */
     var host = document.querySelector('.hero-image'), form = document.querySelector('.flight-booking form');
-    if (host && form) {
-      var to = form.querySelectorAll('input[type="text"]')[1], card = document.createElement('div'), ps;
+    if (host && form && F) {
+      var to = form.querySelectorAll('input[type="text"]')[1], card = document.createElement('div'), ps, M = F.byCode('MNL');
       card.className = 'mo-card'; card.setAttribute('role', 'status');
       card.innerHTML = '<p></p><h3></h3><p></p><button type="button" class="btn">Book this flight</button>';
       host.appendChild(card); ps = card.querySelectorAll('p');
       var show = function () {
-        var c = to && lookup(to.value);
-        if (!c || c[0] === 'MNL') { card.classList.remove('show'); return; }
-        var d = km(['MNL'].concat(CITY.MNL), c), h = d / 820 + 0.6;
-        ps[0].textContent = 'From Manila (MNL)'; card.querySelector('h3').textContent = c[1];
-        ps[1].textContent = (c[2] ? c[2] + ' · ' : '') + c[0] + ' · ' + d.toLocaleString('en-US') + ' km · about ' + Math.floor(h) + 'h ' + Math.round((h % 1) * 60) + 'm';
+        var c = to && F.find(to.value);
+        if (!c || c === M) { card.classList.remove('show'); return; }
+        var o = F.options(M, c)[0];
+        ps[0].textContent = 'From Manila (MNL)'; card.querySelector('h3').textContent = c.name;
+        ps[1].textContent = c.country + ' · ' + c.code + ' · ' + F.km(M, c).toLocaleString('en-US') + ' km · ' + o.text + ' · ' + F.dur(o.min);
         card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
       };
       document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.globe-chips button')) { show(); } });
@@ -228,34 +228,55 @@
       card.querySelector('.btn').addEventListener('click', function () { form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); });
     }
 
-    /* explore page: every city opens booking with that destination filled in */
-    Array.prototype.forEach.call(document.querySelectorAll('.destination-column li a'), function (a) {
+    /* Explore: every city opens booking with the destination filled in */
+    var PL = { Manila: 'MNL', Cebu: 'CEB', Davao: 'DVO', Boracay: 'MPH', Bohol: 'TAG', Iloilo: 'ILO', Japan: 'NRT', 'South Korea': 'ICN', Singapore: 'SIN', Thailand: 'BKK', 'Hong Kong': 'HKG', Taiwan: 'TPE', Malaysia: 'KUL', Australia: 'SYD', 'New Zealand': 'AKL', 'Papua New Guinea': 'POM', Palau: 'ROR', Saipan: 'SPN', 'United States': 'JFK', Canada: 'YYZ', Qatar: 'DOH', 'Saudi Arabia': 'RUH', 'United Arab Emirates': 'DXB' };
+    $$('.destination-column li a').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        var n = a.textContent.trim();
-        try { localStorage.setItem('aviliation_prefill', JSON.stringify({ from: 'Manila, Philippines (MNL)', to: PLACE[n] || n + ' (' + n.slice(0, 3).toUpperCase() + ')', date: '', passengers: 1 })); } catch (x) {}
+        var c = F && F.byCode(PL[a.textContent.trim()]); if (!c) { return; }
+        var from = F.byCode(c.code === 'MNL' ? 'CEB' : 'MNL');
+        try { localStorage.setItem('aviliation_prefill', JSON.stringify({ from: F.label(from), to: F.label(c), date: '', passengers: 1 })); } catch (x) {}
         go('booking.html');
       });
     });
 
-    /* password show / hide */
-    Array.prototype.forEach.call(document.querySelectorAll('input[type="password"]'), function (inp) {
+    $$('input[type="password"]').forEach(function (inp) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'pw-toggle'; b.textContent = 'Show'; b.setAttribute('aria-label', 'Show password');
       b.addEventListener('click', function () { var on = inp.type === 'password'; inp.type = on ? 'text' : 'password'; b.textContent = on ? 'Hide' : 'Show'; b.setAttribute('aria-label', (on ? 'Hide' : 'Show') + ' password'); });
       inp.parentNode.appendChild(b);
     });
 
-    /* seats: never reserve twice, even on a double click or Enter */
     var rf = document.getElementById('reserveForm');
     if (rf) {
+      var before = 0;
       rf.addEventListener('submit', function (e) {
         if (rf.dataset.done) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-        var n = count(); setTimeout(function () { if (count() > n) { rf.dataset.done = '1'; } }, 0);
+        before = count();
       }, true);
+      rf.addEventListener('submit', function () { if (count() > before) { rf.dataset.done = '1'; } });
+    }
+    var sum = document.getElementById('flightSummary'), d = rd('aviliation_booking', null);
+    if (sum && d && d.itinerary) { var sp = document.createElement('span'); sp.textContent = d.itinerary + ' · ' + d.duration; sum.appendChild(sp); }
+
+    /* history: show whether the flight is direct or connecting (also after a card is removed and the list redraws) */
+    var box = document.getElementById('bookingHistory');
+    if (box) {
+      var decorate = function () {
+        var list = rd('aviliation_history', []), trips = rd('aviliation_trips', {});
+        $$('.booking-card', box).forEach(function (card) {
+          var cb = card.querySelector('.booking-cancel'), meta = card.querySelector('.booking-meta');
+          if (!cb || !meta || card.querySelector('.mo-route')) { return; }
+          var b = list.filter(function (x) { return x.ref === cb.getAttribute('data-ref'); })[0]; if (!b) { return; }
+          var t = trips[[b.fromCode, b.toCode, b.date, b.cabin].join('|').toLowerCase()]; if (!t) { return; }
+          var w = document.createElement('div'); w.className = 'booking-detail mo-route';
+          w.innerHTML = '<span class="booking-label">Flight</span><span class="booking-value"></span>'; w.lastChild.textContent = t.text + ' · ' + t.dur; meta.appendChild(w);
+        });
+      };
+      decorate(); new MutationObserver(decorate).observe(box, { childList: true });
     }
   });
 
-  /* history: the pass slides away before it is removed (your own cancel logic still does the removing) */
+  /* the pass slides away before your own cancel code removes it */
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.booking-cancel');
     if (reduce || !b || b.getAttribute('data-confirm') !== 'yes' || b.__go) { return; }

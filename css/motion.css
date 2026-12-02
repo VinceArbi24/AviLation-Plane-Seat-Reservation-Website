@@ -217,3 +217,27 @@ input[type="password"] { padding-right: 72px; }
 .booking-meta::after { right: -40px; }
 @media (max-width: 640px) { .booking-meta::before, .booking-meta::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mo-ln > span { transform: none; animation: none; } }
+
+/* ---------- city dropdown, flight options, signed-in header ---------- */
+.combo { position: relative; }
+.combo-list { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 6px); max-height: 320px; overflow: auto; margin: 0; padding: 6px; list-style: none; background: var(--charcoal); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+.combo-list[hidden] { display: none; }
+.combo-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 9px; cursor: pointer; color: var(--text); font-size: 15px; }
+.combo-list li small { color: var(--dim); font-size: 13px; }
+.combo-list li[role="option"]:hover, .combo-list li.on { background: var(--raised); }
+.combo-list .combo-h { cursor: default; padding: 10px 12px 4px; font-size: 12px; font-weight: 600; color: var(--periwinkle); justify-content: flex-start; }
+.combo-list .combo-empty { cursor: default; color: var(--dim); }
+.combo-r { display: flex; align-items: center; gap: 10px; }
+.combo-r em { font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(87, 217, 168, .14); color: var(--mint); }
+.combo-r em.stop { background: rgba(137, 149, 255, .16); color: var(--periwinkle); }
+.flight-options { display: grid; gap: 10px; margin: 0 0 20px; }
+.flight-options[hidden] { display: none; }
+.fopt { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--midnight); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .2s, background .2s; }
+.fopt:hover { border-color: var(--line-strong); }
+.fopt:has(input:checked) { border-color: var(--blurple); background: rgba(88, 101, 242, .12); }
+.fopt input { accent-color: var(--blurple); width: 18px; height: 18px; flex: none; }
+.fopt-main { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: var(--text); }
+.fopt-main small { color: var(--muted); font-size: 13px; }
+.fopt-time { font-weight: 600; color: var(--text); }
+#moLogout { background: transparent; border-color: var(--line); color: var(--text); }
+#moLogout:hover { background: var(--charcoal); border-color: var(--line-strong); }

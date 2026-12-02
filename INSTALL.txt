@@ -1,0 +1,5 @@
+Extract this zip INTO your existing AviLation project folder and choose "replace" when asked.
+New files: css/motion.css, js/motion.js, js/flights.js, js/globe-loader.js
+Replaced: js/booking.js and the 7 .html pages
+Untouched: css/style.css, js/globe.js, js/common.js, js/seats.js, js/history.js, js/auth.js, images
+Hard refresh once (Ctrl+Shift+R) after copying so the browser drops the old files.
