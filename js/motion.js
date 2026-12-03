@@ -188,6 +188,15 @@
   function go(u) { if (window.aviGo) { window.aviGo(u); } else { window.location.href = u; } }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function rd(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function scramble(el, text, delay) {
+    if (reduce) { el.textContent = text; return; }
+    var G = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', t0 = performance.now() + (delay || 0), dur = 650 + text.length * 25;
+    (function tick(now) {
+      var p = Math.max(0, Math.min(1, (now - t0) / dur)), n = Math.floor(p * text.length), out = '', i;
+      for (i = 0; i < text.length; i++) { out += (i < n || text.charAt(i) === ' ') ? text.charAt(i) : (p === 0 ? '\u00a0' : G.charAt(Math.floor(Math.random() * G.length))); }
+      el.textContent = out; if (p < 1) { requestAnimationFrame(tick); } else { el.textContent = text; }
+    })(performance.now());
+  }
   function count() { return rd('aviliation_history', []).length; }
   var me = rd('aviliation_session', null), page = window.location.pathname.split('/').pop() || 'index.html';
   if (me && (page === 'login.html' || page === 'signup.html')) { window.location.replace('index.html'); return; }
@@ -206,7 +215,15 @@
     }
 
     var h1 = document.querySelector('.hero-content h1');
-    if (h1 && !reduce) { h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i).map(function (l, i) { return '<span class="mo-ln"><span style="animation-delay:' + (0.15 + i * 0.12).toFixed(2) + 's">' + l.trim() + '</span></span>'; }).join(''); }
+    if (h1 && !reduce) {
+      h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i).map(function (l, i) { return '<span class="mo-ln"><span style="animation-delay:' + (0.15 + i * 0.12).toFixed(2) + 's">' + l.trim() + '</span></span>'; }).join('');
+      $$('.mo-ln > span', h1).forEach(function (sp, i) { scramble(sp, sp.textContent, 150 + i * 160); });
+    }
+    var hd = document.querySelector('header.header');
+    if (hd && F && page === 'index.html') {
+      var M0 = F.byCode('MNL'), row = F.cities.filter(function (c) { return c !== M0; }).map(function (c) { var o = F.options(M0, c)[0]; return '<span>MNL <b>→</b> ' + c.code + ' <b>' + c.name + '</b> ' + (o.stops ? 'via ' + o.via : 'direct') + ' <b>' + F.dur(o.min) + '</b></span>'; }).join('');
+      var bar = document.createElement('div'); bar.className = 'mo-ticker'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<div class="mo-ticker-track">' + row + row + '</div>'; hd.insertAdjacentElement('afterend', bar);
+    }
 
     /* globe: destination card that follows the chips and the To box */
     var host = document.querySelector('.hero-image'), form = document.querySelector('.flight-booking form');
@@ -219,7 +236,7 @@
         var c = to && F.find(to.value);
         if (!c || c === M) { card.classList.remove('show'); return; }
         var o = F.options(M, c)[0];
-        ps[0].textContent = 'From Manila (MNL)'; card.querySelector('h3').textContent = c.name;
+        ps[0].textContent = 'From Manila (MNL)'; scramble(card.querySelector('h3'), c.name, 0);
         ps[1].textContent = c.country + ' · ' + c.code + ' · ' + F.km(M, c).toLocaleString('en-US') + ' km · ' + o.text + ' · ' + F.dur(o.min);
         card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
       };

@@ -6,7 +6,7 @@
    a click: ripples, a plane taking off from buttons, seats that respond.
    ========================================================================== */
 :root {
-  --mo-cover: linear-gradient(120deg, #1E1F22 0%, #262A63 45%, #5865F2 100%);
+  --mo-cover: #FFD21F;
   --mo-ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -32,9 +32,8 @@ html.mo-arriving::before {
   z-index: 99999;
   width: 64px;
   height: 50px;
-  color: #fff;
+  color: #0A0B0D;
   pointer-events: none;
-  filter: drop-shadow(0 0 14px rgba(137, 149, 255, .9));
 }
 .mo-fly svg { display: block; width: 100%; height: 100%; }
 .mo-fly::after {               /* contrail */
@@ -45,8 +44,8 @@ html.mo-arriving::before {
   width: 260px;
   height: 3px;
   margin-top: -1.5px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85));
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, rgba(10, 11, 13, .9));
 }
 
 /* ---------- Buttons: lift, shine, ripple, takeoff ---------- */
@@ -62,11 +61,11 @@ html.mo-arriving::before {
 }
 .btn:hover, button[type="submit"]:hover, .hero-buttons a:hover,
 .account-links a:hover, .login a:hover {
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
 }
 .btn:hover, button[type="submit"]:hover, .hero-buttons a:first-child:hover,
 .account-links a:last-child:hover, .login a:last-child:hover {
-  box-shadow: 0 10px 26px -6px rgba(88, 101, 242, .7);
+  box-shadow: 4px 4px 0 #F5F3EC;
 }
 .btn:active, button[type="submit"]:active { transform: translateY(0) scale(.98); }
 
@@ -100,7 +99,7 @@ html.mo-arriving::before {
   margin: -10px 0 0 -13px;
   color: #fff;
   pointer-events: none;
-  filter: drop-shadow(0 0 8px #8995FF);
+  filter: drop-shadow(0 0 8px #FFD21F);
 }
 .mo-jet svg { display: block; width: 100%; height: 100%; }
 .mo-jet::after {
@@ -111,7 +110,7 @@ html.mo-arriving::before {
   width: 90px;
   height: 2px;
   margin-top: -1px;
-  background: linear-gradient(90deg, transparent, #8995FF);
+  background: linear-gradient(90deg, transparent, #FFD21F);
 }
 
 /* ---------- Seats: respond to the person's choice ---------- */
@@ -122,7 +121,7 @@ html.mo-arriving::before {
 #planeBody .seat:not(.taken):not(:disabled):hover { transform: translateY(-3px) scale(1.08); }
 #planeBody .seat.selected {
   transform: translateY(-2px) scale(1.06);
-  box-shadow: 0 0 0 3px rgba(88, 101, 242, .3), 0 8px 18px -4px rgba(88, 101, 242, .7);
+  box-shadow: 0 0 0 3px rgba(255, 210, 31, .3), 0 8px 18px -4px rgba(255, 210, 31, .7);
 }
 /* The cabin fills in once, front to back, when the map first draws */
 #planeBody.mo-seats-in .seat {
@@ -143,8 +142,8 @@ html.mo-arriving::before {
 
 .step.active .num { animation: moPulse 1.6s 2; }   /* points at where you are, twice */
 @keyframes moPulse {
-  0% { box-shadow: 0 0 0 0 rgba(88, 101, 242, .6); }
-  70%, 100% { box-shadow: 0 0 0 12px rgba(88, 101, 242, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(255, 210, 31, .6); }
+  70%, 100% { box-shadow: 0 0 0 12px rgba(255, 210, 31, 0); }
 }
 
 label { transition: color .2s; }
@@ -166,7 +165,7 @@ label { transition: color .2s; }
   right: 14px;
   bottom: 3px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--periwinkle);
   transform: scaleX(0);
   transform-origin: left;
@@ -187,7 +186,7 @@ label { transition: color .2s; }
 
 .mo-card {
   position: absolute; left: 0; top: 0; z-index: 3; width: min(250px, 46%); padding: 14px 18px;
-  background: var(--charcoal); border: 1px solid var(--line); border-radius: 16px;
+  background: var(--charcoal); border: 1px solid var(--line); border-radius: 0;
   opacity: 0; transform: translateY(-12px); pointer-events: none;
   transition: opacity .4s, transform .5s var(--mo-ease);
 }
@@ -200,7 +199,7 @@ label { transition: color .2s; }
 .form-group { position: relative; }
 input[type="password"] { padding-right: 72px; }
 .pw-toggle {
-  position: absolute; right: 8px; bottom: 7px; padding: 6px 10px; border: 0; border-radius: 8px;
+  position: absolute; right: 8px; bottom: 7px; padding: 6px 10px; border: 0; border-radius: 0;
   background: transparent; color: var(--muted); font: 600 13px var(--font-body); cursor: pointer;
 }
 .pw-toggle:hover { color: var(--text); background: var(--raised); }
@@ -208,36 +207,37 @@ input[type="password"] { padding-right: 72px; }
 /* boarding pass: perforation with notches, and a slide-away cancel */
 .booking-card { transition: transform .45s cubic-bezier(.6, 0, .4, 1), opacity .45s; }
 .booking-card.mo-gone { transform: translateX(80px) rotate(2deg); opacity: 0; }
-#bookingHistory > .booking-card .booking-meta { position: relative; border-top: 2px dashed var(--line-strong); margin-top: 26px; padding-top: 24px; }
-.booking-meta::before, .booking-meta::after {
-  content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--midnight); border: 1px solid var(--line);
-}
-.booking-meta::before { left: -40px; }
-.booking-meta::after { right: -40px; }
-@media (max-width: 640px) { .booking-meta::before, .booking-meta::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mo-ln > span { transform: none; animation: none; } }
 
 /* ---------- city dropdown, flight options, signed-in header ---------- */
 .combo { position: relative; }
-.combo-list { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 6px); max-height: 320px; overflow: auto; margin: 0; padding: 6px; list-style: none; background: var(--charcoal); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+.combo-list { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 6px); max-height: 320px; overflow: auto; margin: 0; padding: 6px; list-style: none; background: var(--charcoal); border: 1px solid var(--line-strong); border-radius: 0; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
 .combo-list[hidden] { display: none; }
-.combo-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 9px; cursor: pointer; color: var(--text); font-size: 15px; }
+.combo-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 0; cursor: pointer; color: var(--text); font-size: 15px; }
 .combo-list li small { color: var(--dim); font-size: 13px; }
 .combo-list li[role="option"]:hover, .combo-list li.on { background: var(--raised); }
 .combo-list .combo-h { cursor: default; padding: 10px 12px 4px; font-size: 12px; font-weight: 600; color: var(--periwinkle); justify-content: flex-start; }
 .combo-list .combo-empty { cursor: default; color: var(--dim); }
 .combo-r { display: flex; align-items: center; gap: 10px; }
-.combo-r em { font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(87, 217, 168, .14); color: var(--mint); }
-.combo-r em.stop { background: rgba(137, 149, 255, .16); color: var(--periwinkle); }
+.combo-r em { font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 0; background: rgba(87, 217, 168, .14); color: var(--mint); }
+.combo-r em.stop { background: rgba(255, 210, 31, .16); color: var(--periwinkle); }
 .flight-options { display: grid; gap: 10px; margin: 0 0 20px; }
 .flight-options[hidden] { display: none; }
-.fopt { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--midnight); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .2s, background .2s; }
+.fopt { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--midnight); border: 1px solid var(--line); border-radius: 0; cursor: pointer; transition: border-color .2s, background .2s; }
 .fopt:hover { border-color: var(--line-strong); }
-.fopt:has(input:checked) { border-color: var(--blurple); background: rgba(88, 101, 242, .12); }
+.fopt:has(input:checked) { border-color: var(--blurple); background: rgba(255, 210, 31, .12); }
 .fopt input { accent-color: var(--blurple); width: 18px; height: 18px; flex: none; }
 .fopt-main { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: var(--text); }
 .fopt-main small { color: var(--muted); font-size: 13px; }
 .fopt-time { font-weight: 600; color: var(--text); }
 #moLogout { background: transparent; border-color: var(--line); color: var(--text); }
 #moLogout:hover { background: var(--charcoal); border-color: var(--line-strong); }
+
+/* ---------- departure-board ticker ---------- */
+.mo-ticker { overflow: hidden; background: var(--blurple); color: var(--ink); border-bottom: 2px solid var(--ink); }
+.mo-ticker-track { display: flex; width: max-content; animation: moTick 80s linear infinite; }
+.mo-ticker:hover .mo-ticker-track { animation-play-state: paused; }
+.mo-ticker span { padding: 9px 28px; font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+.mo-ticker b { font-weight: 600; opacity: .55; margin: 0 6px; }
+@keyframes moTick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .mo-ticker-track { animation: none; } }
