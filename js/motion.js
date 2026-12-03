@@ -190,7 +190,7 @@
   function rd(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function scramble(el, text, delay) {
     if (reduce) { el.textContent = text; return; }
-    var G = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', t0 = performance.now() + (delay || 0), dur = 650 + text.length * 25;
+    var G = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghkmnpqrstuvwxyz23456789', t0 = performance.now() + (delay || 0), dur = 650 + text.length * 25;
     (function tick(now) {
       var p = Math.max(0, Math.min(1, (now - t0) / dur)), n = Math.floor(p * text.length), out = '', i;
       for (i = 0; i < text.length; i++) { out += (i < n || text.charAt(i) === ' ') ? text.charAt(i) : (p === 0 ? '\u00a0' : G.charAt(Math.floor(Math.random() * G.length))); }
@@ -216,14 +216,29 @@
 
     var h1 = document.querySelector('.hero-content h1');
     if (h1 && !reduce) {
-      h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i).map(function (l, i) { return '<span class="mo-ln"><span style="animation-delay:' + (0.15 + i * 0.12).toFixed(2) + 's">' + l.trim() + '</span></span>'; }).join('');
+      h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i).map(function (l, i) {
+        var t = l.trim().toLowerCase(); t = t.charAt(0).toUpperCase() + t.slice(1).replace('avilation', 'AviLation');
+        return '<span class="mo-ln"><span style="animation-delay:' + (0.15 + i * 0.12).toFixed(2) + 's">' + t + '</span></span>';
+      }).join('');
       $$('.mo-ln > span', h1).forEach(function (sp, i) { scramble(sp, sp.textContent, 150 + i * 160); });
     }
-    var hd = document.querySelector('header.header');
+    var form0 = document.querySelector('.flight-booking form'), hd = document.querySelector('header.header');
     if (hd && F && page === 'index.html') {
       var M0 = F.byCode('MNL'), row = F.cities.filter(function (c) { return c !== M0; }).map(function (c) { var o = F.options(M0, c)[0]; return '<span>MNL <b>→</b> ' + c.code + ' <b>' + c.name + '</b> ' + (o.stops ? 'via ' + o.via : 'direct') + ' <b>' + F.dur(o.min) + '</b></span>'; }).join('');
       var bar = document.createElement('div'); bar.className = 'mo-ticker'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<div class="mo-ticker-track">' + row + row + '</div>'; hd.insertAdjacentElement('afterend', bar);
+      var sk = document.createElement('div'); sk.className = 'mo-sky'; sk.setAttribute('aria-hidden', 'true');
+      sk.innerHTML = '<svg viewBox="0 0 26 20" width="34" height="26"><path fill="#fff" d="M25 10 17 6.5 12 0H9.5l2.6 6.5H5.8L3.6 3.6H1.5L2.8 10 1.5 16.4h2.1l2.2-2.9h6.3L9.5 20H12l5-6.5 8-3.5z"/></svg>'; document.body.appendChild(sk);
     }
+    /* swap button between From and To (runs after flights.js has built the dropdowns) */
+    setTimeout(function () {
+      var pair = document.querySelector('#bookingForm') ? [document.getElementById('from'), document.getElementById('to')] : (form0 ? form0.querySelectorAll('input[type="text"]') : []);
+      var a = pair[0], b = pair[1]; if (!a || !b) { return; }
+      var host = a.closest('.combo') || a.parentNode, sw = document.createElement('button');
+      sw.type = 'button'; sw.className = 'mo-swap'; sw.setAttribute('aria-label', 'Swap departure and destination');
+      sw.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>';
+      sw.addEventListener('click', function () { var v = a.value; a.value = b.value; b.value = v; [a, b].forEach(function (i) { i.dispatchEvent(new Event('change', { bubbles: true })); }); });
+      host.appendChild(sw);
+    }, 0);
 
     /* globe: destination card that follows the chips and the To box */
     var host = document.querySelector('.hero-image'), form = document.querySelector('.flight-booking form');
