@@ -97,7 +97,13 @@
       }
       write(SESSION_KEY, { fullname: match.fullname, username: match.username });
       say(loginMsg, 'success', 'Welcome back, ' + match.fullname + '. Opening booking...');
-      window.setTimeout(function () { window.location.href = 'booking.html'; }, 800);
+      var backTo = 'booking.html';
+      try {
+        var saved = window.sessionStorage.getItem('aviliation_return');
+        if (saved === 'seats.html' || saved === 'booking.html') { backTo = saved; }
+        window.sessionStorage.removeItem('aviliation_return');
+      } catch (err) { /* ignore */ }
+      window.setTimeout(function () { window.location.href = backTo; }, 800);
     });
   }
 })();
