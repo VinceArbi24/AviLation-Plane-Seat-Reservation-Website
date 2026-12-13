@@ -147,6 +147,7 @@
   planeBody.addEventListener('click', function (event) {
     var btn = event.target.closest('.seat');
     if (!btn || btn.disabled) { return; }
+    if (!AL.requireLogin('Log in or sign up to reserve a seat.', 'seats.html')) { return; }
     var id = btn.getAttribute('data-seat');
     var at = selected.indexOf(id);
     AL.clearMessage(msg);
@@ -181,6 +182,7 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    if (!AL.requireLogin('Log in or sign up to reserve a seat.', 'seats.html')) { return; }
     if (selected.length !== draft.passengers) {
       AL.showMessage(msg, 'error', 'Choose ' + draft.passengers + (draft.passengers === 1 ? ' seat' : ' seats') + ' to continue.');
       return;
