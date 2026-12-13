@@ -1,10 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AviLation - Flight Reservation</title>
+    <script>
+        if (!localStorage.getItem("loggedInUser")) {
+            window.location.replace("login.html");
+        }
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/motion.css">
     <script src="js/motion.js"></script>
@@ -30,14 +34,11 @@
             <a href="history.html">History</a>
             <a href="#about">About Us</a>
             <a href="#contact">Contact</a>
-
         </nav>
 
-        <!-- RIGHT: LOGIN BUTTON -->
+        <!-- RIGHT: LOGOUT BUTTON -->
         <div class="login">
-            <a href="login.html">Login</a>
-            <a href="signup.html">Signup</a>
-            
+            <a href="login.html" id="logoutBtn">Logout</a>
         </div>
 
     </header>
@@ -139,6 +140,11 @@
 
     </footer>
 
+    <script>
+        document.getElementById("logoutBtn").addEventListener("click", function () {
+            localStorage.removeItem("loggedInUser");
+        });
+    </script>
+
 </body>
 </html>
-
