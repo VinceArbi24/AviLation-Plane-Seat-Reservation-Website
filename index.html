@@ -1,150 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AviLation - Flight Reservation</title>
-    <script>
-        if (!localStorage.getItem("loggedInUser")) {
-            window.location.replace("login.html");
-        }
-    </script>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/motion.css">
-    <script src="js/motion.js"></script>
-    <script src="js/flights.js"></script>
-    <script src="js/globe-loader.js"></script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>AviLation - Flight Reservation</title>
+ <link rel="stylesheet" href="css/style.css">
+ <link rel="stylesheet" href="css/motion.css">
+ <script src="js/motion.js"></script>
+ <script src="js/flights.js"></script>
+ <script src="js/globe-loader.js"></script>
 </head>
 
 <body>
 
-    <!-- TOP NAVIGATION BAR -->
-    <header class="header">
+ <!-- TOP NAVIGATION BAR -->
+ <header class="header">
 
-        <!-- LEFT: LOGO -->
-        <div class="logo">
-            <h2>✈ AviLation</h2>
-        </div>
+ <!-- LEFT: LOGO -->
+ <div class="logo">
+ <h2>✈ AviLation</h2>
+ </div>
 
-        <!-- CENTER: NAVIGATION LINKS -->
-        <nav class="navigation">
-            <a href="#home">Home</a>
-            <a href="booking.html">Flights</a>
-            <a href="route.html">Route</a>
-            <a href="history.html">History</a>
-            <a href="#about">About Us</a>
-            <a href="#contact">Contact</a>
-        </nav>
+ <!-- CENTER: NAVIGATION LINKS -->
+ <nav class="navigation">
+ <a href="#home">Home</a>
+ <a href="booking.html">Flights</a>
+ <a href="route.html">Route</a>
+ <a href="history.html">History</a>
+ <a href="#about">About Us</a>
+ <a href="#contact">Contact</a>
 
-        <!-- RIGHT: LOGOUT BUTTON -->
-        <div class="login">
-            <a href="login.html" id="logoutBtn">Logout</a>
-        </div>
+ </nav>
 
-    </header>
+ <!-- RIGHT: LOGIN BUTTON -->
+ <div class="login">
+ <a href="login.html">Login</a>
+ <a href="signup.html">Signup</a>
+ 
+ </div>
 
-
-    <!-- MAIN HERO SECTION -->
-    <main>
-
-        <section class="hero" id="home">
-
-            <!-- LEFT SIDE: HEADING AND DESCRIPTION -->
-            <div class="hero-content">
-
-                <h1>
-                    YOUR JOURNEY<br>
-                    STARTS HERE<br>
-                    WITH AVILATION
-                </h1>
-
-                <p>
-                    Discover new destinations and experience
-                    convenient flight reservations with AviLation.
-                    Choose your preferred flights and seats
-                    for a comfortable journey.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#flights">Book Your Flight</a>
-                    <a href="#about">Learn More</a>
-                </div>
-
-            </div>
+ </header>
 
 
-            <!-- RIGHT SIDE: AIRPLANE IMAGE -->
-            <div class="hero-image">
+ <!-- MAIN HERO SECTION -->
+ <main>
 
-                <img src="images/airplane.png"
-                     alt="AviLation Airplane">
+ <section class="hero" id="home">
 
-            </div>
+ <!-- LEFT SIDE: HEADING AND DESCRIPTION -->
+ <div class="hero-content">
 
-        </section>
+ <h1>
+ YOUR JOURNEY<br>
+ STARTS HERE<br>
+ WITH AVILATION
+ </h1>
 
+ <p>
+ Discover new destinations and experience
+ convenient flight reservations with AviLation.
+ Choose your preferred flights and seats
+ for a comfortable journey.
+ </p>
 
-        <!-- FLIGHT RESERVATION -->
-        <section class="flight-booking" id="flights">
+ <div class="hero-buttons">
+ <a href="#flights">Book Your Flight</a>
+ <a href="#about">Learn More</a>
+ </div>
 
-            <h2>Book Your Flight</h2>
-
-            <form>
-
-                <label>Departure</label>
-                <input type="text"
-                       placeholder="Enter departure city">
-
-                <label>Destination</label>
-                <input type="text"
-                       placeholder="Enter destination">
-
-                <label>Departure Date</label>
-                <input type="date">
-
-                <label>Passengers</label>
-                <input type="number" min="1" value="1">
-
-                <button type="submit">Search Flights</button>
-
-            </form>
-
-        </section>
+ </div>
 
 
-        <!-- ABOUT US -->
-        <section id="about">
+ <!-- RIGHT SIDE: AIRPLANE IMAGE -->
+ <div class="hero-image">
 
-            <h2>About AviLation</h2>
+ <img src="images/airplane.png"
+ alt="AviLation Airplane">
 
-            <p>
-                AviLation is an airplane seat reservation
-                website that makes flight booking simple
-                and convenient for everyone.
-            </p>
+ </div>
 
-        </section>
+ </section>
 
 
-    </main>
+ <!-- FLIGHT RESERVATION -->
+ <section class="flight-booking" id="flights">
+
+ <h2>Book Your Flight</h2>
+
+ <form>
+
+ <label>Departure</label>
+ <input type="text"
+ placeholder="Enter departure city">
+
+ <label>Destination</label>
+ <input type="text"
+ placeholder="Enter destination">
+
+ <label>Departure Date</label>
+ <input type="date">
+
+ <label>Passengers</label>
+ <input type="number" min="1" value="1">
+
+ <button type="submit">Search Flights</button>
+
+ </form>
+
+ </section>
 
 
-    <!-- FOOTER -->
-    <footer id="contact">
+ <!-- ABOUT US -->
+ <section id="about">
 
-        <h3>AviLation</h3>
+ <h2>About AviLation</h2>
 
-        <p>Your Journey, Your Destination.</p>
+ <p>
+ AviLation is an airplane seat reservation
+ website that makes flight booking simple
+ and convenient for everyone.
+ </p>
 
-        <p>© 2026 AviLation. All Rights Reserved.</p>
+ </section>
 
-    </footer>
 
-    <script>
-        document.getElementById("logoutBtn").addEventListener("click", function () {
-            localStorage.removeItem("loggedInUser");
-        });
-    </script>
+ </main>
+
+
+ <!-- FOOTER -->
+ <footer id="contact">
+
+ <h3>AviLation</h3>
+
+ <p>Your Journey, Your Destination.</p>
+
+ <p>© 2026 AviLation. All Rights Reserved.</p>
+
+ </footer>
 
 </body>
 </html>
