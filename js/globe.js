@@ -3,7 +3,7 @@
    Animated globe for the home page hero (index.html).
 
    What it does
-   - Draws a rotating dotted Earth on a canvas inside .hero-image.
+   - Draws a glossy, constantly rotating Frutiger Aero Earth on a canvas inside .hero-image.
    - A plane flies a curved route from the departure city to the destination.
    - Glowing city markers, and a floating label for the destination.
    - Pick a destination (type it in the form, or tap a chip under the globe)
@@ -95,17 +95,17 @@ function aviLationGlobe() {
     '.hero-image.has-globe::before,.hero-image.has-globe>img{display:none!important}' +
     '.hero-image.has-globe>canvas{position:relative;display:block;width:100%;height:100%}' +
     '.hero-image.has-globe .globe-chips{position:absolute;left:0;right:0;bottom:-6px;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}' +
-    '.globe-chips button{font:600 .8rem/1 Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #3F4147;background:rgba(43,45,49,.9);color:#F2F3F5;cursor:pointer;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}' +
-    '.globe-chips button:hover{border-color:#8995FF;transform:translateY(-1px)}' +
-    '.globe-chips button[aria-pressed="true"]{background:#5865F2;border-color:#5865F2;color:#fff;box-shadow:0 0 18px rgba(88,101,242,.55)}' +
-    '.globe-chips button:focus-visible{outline:2px solid #8995FF;outline-offset:2px}' +
-    '@media(max-width:640px){.globe-chips{gap:6px}.globe-chips button{padding:6px 11px;font-size:.74rem}}' +
+    '.globe-chips button{font:800 .8rem/1 Nunito,"Segoe UI",system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(11,111,184,.35);background:linear-gradient(180deg,#fff,rgba(205,238,255,.85));color:#0B3D63;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 3px 10px -2px rgba(11,111,184,.35);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}' +
+    '.globe-chips button:hover{border-color:#2EE6D6;transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 8px 16px -4px rgba(46,230,214,.7)}' +
+    '.globe-chips button[aria-pressed="true"]{background:linear-gradient(180deg,#B6F061 0%,#52B72C 48%,#2E8F1E 52%,#55C22F 100%);border-color:#3B8C1B;color:#fff;text-shadow:0 1px 2px rgba(10,70,10,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 16px rgba(126,211,33,.65)}' +
+    '.globe-chips button:focus-visible{outline:3px solid rgba(46,230,214,.8);outline-offset:2px}' +
+    '@media(max-width:640px){.globe-chips{gap:6px}.globe-chips button{padding:7px 12px;font-size:.74rem}}' +
     /* scroll plane */
     '.flight-progress{position:fixed;left:0;right:0;bottom:0;height:34px;z-index:50;pointer-events:none}' +
-    '.flight-progress .fp-line{position:absolute;left:16px;right:16px;bottom:12px;border-top:2px dashed rgba(137,149,255,.35)}' +
-    '.flight-progress .fp-trail{position:absolute;left:16px;bottom:12px;height:2px;width:0;background:linear-gradient(90deg,rgba(88,101,242,0),#8995FF);box-shadow:0 0 10px #5865F2}' +
-    '.flight-progress .fp-plane{position:absolute;left:16px;bottom:3px;width:26px;height:20px;margin-left:-13px;filter:drop-shadow(0 0 6px rgba(88,101,242,.9))}' +
-    '.flight-progress .fp-end{position:absolute;right:16px;bottom:7px;width:10px;height:10px;border-radius:50%;background:#57D9A8;box-shadow:0 0 12px #57D9A8}' +
+    '.flight-progress .fp-line{position:absolute;left:16px;right:16px;bottom:12px;border-top:2px dashed rgba(255,255,255,.75)}' +
+    '.flight-progress .fp-trail{position:absolute;left:16px;bottom:12px;height:2px;width:0;background:linear-gradient(90deg,rgba(46,230,214,0),#fff);box-shadow:0 0 10px #2EE6D6}' +
+    '.flight-progress .fp-plane{position:absolute;left:16px;bottom:3px;width:26px;height:20px;margin-left:-13px;filter:drop-shadow(0 1px 4px rgba(11,111,184,.8))}' +
+    '.flight-progress .fp-end{position:absolute;right:16px;bottom:7px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E9FFB0,#7ED321);box-shadow:0 0 12px #B5F23D}' +
     /* sections fade up as you scroll */
     '.av-reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}' +
     '.av-reveal.av-in{opacity:1;transform:none}' +
@@ -118,7 +118,7 @@ function aviLationGlobe() {
   fp.className = 'flight-progress';
   fp.setAttribute('aria-hidden', 'true');
   fp.innerHTML = '<div class="fp-line"></div><div class="fp-trail"></div><div class="fp-end"></div>' +
-    '<svg class="fp-plane" viewBox="0 0 26 20"><path fill="#F2F3F5" d="M25 10 17 6.5 12 0H9.5l2.6 6.5H5.8L3.6 3.6H1.5L2.8 10 1.5 16.4h2.1l2.2-2.9h6.3L9.5 20H12l5-6.5 8-3.5z"/></svg>';
+    '<svg class="fp-plane" viewBox="0 0 26 20"><path fill="#FFFFFF" d="M25 10 17 6.5 12 0H9.5l2.6 6.5H5.8L3.6 3.6H1.5L2.8 10 1.5 16.4h2.1l2.2-2.9h6.3L9.5 20H12l5-6.5 8-3.5z"/></svg>';
   document.body.appendChild(fp);
   var fpPlane = fp.querySelector('.fp-plane'), fpTrail = fp.querySelector('.fp-trail');
 
@@ -202,6 +202,11 @@ function aviLationGlobe() {
   var cam = vec(state.dest.lon, state.dest.lat);
   var routeStart = 0;
   var curTime = 0;
+  var SPIN_SPEED = 0.2;      // radians per second of idle rotation (about 31 s per full turn)
+  var SPIN_TILT = 20 * DEG;  // how far the north pole leans toward the viewer
+  var spinLon = 0;
+  var focusUntil = CYCLE * 1.1;   // first flight Manila to Singapore is shown, then the globe spins
+  var wasFocused = true;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function setRoute() {
@@ -272,6 +277,7 @@ function aviLationGlobe() {
     if (state.origin === city) { state.origin = byCode(city.code === 'MNL' ? 'SIN' : 'MNL'); }
     setRoute();
     routeStart = curTime;
+    focusUntil = curTime + CYCLE * 1.1;
     describe();
     renderStatic();
   }
@@ -281,6 +287,7 @@ function aviLationGlobe() {
     if (state.dest === city) { state.dest = byCode(city.code === 'MNL' ? 'SIN' : 'MNL'); }
     setRoute();
     routeStart = curTime;
+    focusUntil = curTime + CYCLE * 1.1;
     describe();
     renderStatic();
   }
@@ -352,13 +359,24 @@ function aviLationGlobe() {
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
   function stepCamera(time, dt) {
-    var t = route.om > 1.8 ? 0.5 : 0.6;
-    var target = norm(slerp(route.a, route.b, t, route.om));
+    var focused = time < focusUntil;
+    var target;
+    if (focused) {
+      var t = route.om > 1.8 ? 0.5 : 0.6;
+      target = norm(slerp(route.a, route.b, t, route.om));
+      wasFocused = true;
+    } else {
+      // resume spinning from wherever the camera is looking right now
+      if (wasFocused) { spinLon = Math.atan2(cam[1], cam[0]); wasFocused = false; }
+      if (!reduceMotion) { spinLon -= SPIN_SPEED * dt; }   // west to east, like the real Earth
+      target = [Math.cos(SPIN_TILT) * Math.cos(spinLon), Math.cos(SPIN_TILT) * Math.sin(spinLon), Math.sin(SPIN_TILT)];
+    }
     scrollSmooth += (scrollP - scrollSmooth) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 4));
-    var sway = (reduceMotion ? 0 : Math.sin(time * 0.35) * 0.05) + scrollSmooth * 1.1;
+    var sway = ((reduceMotion || !focused) ? 0 : Math.sin(time * 0.35) * 0.05) + scrollSmooth * 1.1;
     var cs = Math.cos(sway), sn = Math.sin(sway);
     target = [target[0] * cs - target[1] * sn, target[0] * sn + target[1] * cs, target[2]];
-    var k = reduceMotion ? 1 : 1 - Math.exp(-dt * 3.2);
+    // while spinning, follow the target tightly so the rotation stays steady
+    var k = reduceMotion ? 1 : 1 - Math.exp(-dt * (focused ? 3.2 : 8));
     cam = norm([cam[0] + (target[0] - cam[0]) * k, cam[1] + (target[1] - cam[1]) * k, cam[2] + (target[2] - cam[2]) * k]);
   }
 
@@ -388,17 +406,17 @@ function aviLationGlobe() {
     }
 
     var g;
-    // atmosphere glow
-    g = ctx.createRadialGradient(CX, CY, R * 0.95, CX, CY, R * 1.32);
-    g.addColorStop(0, 'rgba(88,101,242,0.34)');
-    g.addColorStop(0.3, 'rgba(88,101,242,0.10)');
-    g.addColorStop(1, 'rgba(88,101,242,0)');
+    // soft aqua atmosphere glow
+    g = ctx.createRadialGradient(CX, CY, R * 0.92, CX, CY, R * 1.34);
+    g.addColorStop(0, 'rgba(46,230,214,0.55)');
+    g.addColorStop(0.35, 'rgba(120,225,255,0.26)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(CX, CY, R * 1.32, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(CX, CY, R * 1.34, 0, 7); ctx.fill();
 
-    // sphere body
-    g = ctx.createRadialGradient(CX - R * 0.35, CY - R * 0.4, R * 0.1, CX, CY, R);
-    g.addColorStop(0, '#2b3475'); g.addColorStop(0.55, '#171c46'); g.addColorStop(1, '#0c0e22');
+    // glossy ocean body
+    g = ctx.createRadialGradient(CX - R * 0.35, CY - R * 0.42, R * 0.08, CX, CY, R);
+    g.addColorStop(0, '#B4F1FF'); g.addColorStop(0.35, '#45B9F8'); g.addColorStop(0.78, '#1486D6'); g.addColorStop(1, '#0A62AC');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(CX, CY, R, 0, 7); ctx.fill();
 
@@ -407,7 +425,7 @@ function aviLationGlobe() {
 
     // faint grid lines
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(137,149,255,0.10)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.20)';
     var lat, lon, pts, p, on, i;
     for (lat = -60; lat <= 60; lat += 30) {
       ctx.beginPath(); on = false;
@@ -428,7 +446,7 @@ function aviLationGlobe() {
 
     // dots
     for (i = 0; i < STEPS * 2; i++) { bucketN[i] = 0; }
-    var rLand = R * 0.0072, rSea = R * 0.0040;
+    var rLand = R * 0.0150, rSea = R * 0.0034;
     for (i = 0; i < DOT_COUNT; i++) {
       var x = px[i], y = py[i], z = pz[i];
       var c = x * cam[0] + y * cam[1] + z * cam[2];
@@ -448,13 +466,18 @@ function aviLationGlobe() {
       bucketR[b][k] = (land ? rLand : rSea) * (0.55 + 0.45 * c);
     }
     var bkt, cnt, j;
+    // land ramps from deep green (shade) to bright lime (sunlit); sea dots are faint white sparkles
+    function landColor(level) {
+      var r = Math.round(40 + (176 - 40) * level), gr = Math.round(184 + (248 - 184) * level), bl = Math.round(34 + (60 - 34) * level);
+      return 'rgb(' + r + ',' + gr + ',' + bl + ')';
+    }
     for (bkt = 0; bkt < STEPS * 2; bkt++) {
       cnt = bucketN[bkt];
       if (!cnt) { continue; }
       var isLandBucket = bkt < STEPS;
       var level = (bkt % STEPS + 0.5) / STEPS;
-      ctx.globalAlpha = isLandBucket ? level : level * 0.5;
-      ctx.fillStyle = isLandBucket ? '#B9C2FF' : '#6C7BF2';
+      ctx.globalAlpha = isLandBucket ? 0.8 + 0.2 * level : level * 0.34;
+      ctx.fillStyle = isLandBucket ? landColor(level) : '#FFFFFF';
       ctx.beginPath();
       for (j = 0; j < cnt; j++) {
         var xx = bucketX[bkt][j], yy = bucketY[bkt][j], rr = bucketR[bkt][j];
@@ -465,17 +488,31 @@ function aviLationGlobe() {
     }
     ctx.globalAlpha = 1;
 
-    // shadow side and rim light
+    // shadow side (deep blue, not black) and bright rim light
     g = ctx.createRadialGradient(CX - R * 0.5, CY - R * 0.55, R * 0.2, CX + R * 0.2, CY + R * 0.25, R * 1.25);
-    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.65, 'rgba(6,7,18,0.10)'); g.addColorStop(1, 'rgba(6,7,18,0.55)');
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.65, 'rgba(6,70,140,0.08)'); g.addColorStop(1, 'rgba(4,60,130,0.38)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
-    g = ctx.createRadialGradient(CX, CY, R * 0.86, CX, CY, R);
-    g.addColorStop(0, 'rgba(137,149,255,0)'); g.addColorStop(1, 'rgba(137,149,255,0.36)');
+    g = ctx.createRadialGradient(CX, CY, R * 0.84, CX, CY, R);
+    g.addColorStop(0, 'rgba(160,240,255,0)'); g.addColorStop(1, 'rgba(160,240,255,0.55)');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(CX, CY, R, 0, 7); ctx.fill();
+    // bounce light along the bottom
+    g = ctx.createRadialGradient(CX, CY + R * 1.05, R * 0.1, CX, CY + R * 1.05, R * 0.85);
+    g.addColorStop(0, 'rgba(46,230,214,0.45)'); g.addColorStop(1, 'rgba(46,230,214,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    // glass gloss: the big white highlight on the upper half
+    ctx.save();
+    ctx.translate(CX, CY - R * 0.5);
+    g = ctx.createLinearGradient(0, -R * 0.45, 0, R * 0.42);
+    g.addColorStop(0, 'rgba(255,255,255,0.36)'); g.addColorStop(1, 'rgba(255,255,255,0.02)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(0, 0, R * 0.7, R * 0.4, 0, 0, 7); ctx.fill();
     ctx.restore();
-    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(168,177,255,0.5)';
-    ctx.beginPath(); ctx.arc(CX, CY, R - 0.75, 0, 7); ctx.stroke();
+    ctx.restore();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath(); ctx.arc(CX, CY, R - 1, 0, 7); ctx.stroke();
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(11,111,184,0.45)';
+    ctx.beginPath(); ctx.arc(CX, CY, R + 0.5, 0, 7); ctx.stroke();
 
     // other cities
     var dest = state.dest, origin = state.origin;
@@ -484,9 +521,9 @@ function aviLationGlobe() {
       var q = project(city.v);
       if (q.z < 0.08) { return; }
       var gg = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, R * 0.045);
-      gg.addColorStop(0, 'rgba(190,198,255,0.55)'); gg.addColorStop(1, 'rgba(88,101,242,0)');
+      gg.addColorStop(0, 'rgba(255,255,255,0.75)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(q.x, q.y, R * 0.045, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(q.x, q.y, R * 0.0085, 0, 7); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(q.x, q.y, R * 0.0095, 0, 7); ctx.fill();
     });
 
     // flight route
@@ -508,7 +545,7 @@ function aviLationGlobe() {
     ctx.globalAlpha = fade;
     ctx.setLineDash([2, R * 0.05]);
     ctx.lineWidth = R * 0.008;
-    ctx.strokeStyle = 'rgba(190,198,255,0.55)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
     ctx.beginPath(); on = false;
     for (i = 0; i <= T; i++) {
       s0 = routePoint(i / T);
@@ -521,7 +558,7 @@ function aviLationGlobe() {
       s0 = routePoint(i / T); s1 = routePoint((i + 1) / T);
       if (s0.z < 0.02 || s1.z < 0.02) { continue; }
       f = i / segs;
-      ctx.strokeStyle = 'rgba(190,198,255,' + (0.12 + 0.85 * f).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.15 + 0.85 * f).toFixed(3) + ')';
       ctx.lineWidth = R * (0.006 + 0.010 * f);
       ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.stroke();
     }
@@ -531,7 +568,7 @@ function aviLationGlobe() {
     var oq = project(origin.v);
     if (oq.z > 0.05) {
       var og = ctx.createRadialGradient(oq.x, oq.y, 0, oq.x, oq.y, R * 0.07);
-      og.addColorStop(0, 'rgba(190,198,255,0.6)'); og.addColorStop(1, 'rgba(88,101,242,0)');
+      og.addColorStop(0, 'rgba(255,255,255,0.8)'); og.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = og; ctx.beginPath(); ctx.arc(oq.x, oq.y, R * 0.07, 0, 7); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(oq.x, oq.y, R * 0.013, 0, 7); ctx.fill();
     }
@@ -540,29 +577,34 @@ function aviLationGlobe() {
     var dq = project(dest.v);
     if (dq.z > 0.05) {
       var dg = ctx.createRadialGradient(dq.x, dq.y, 0, dq.x, dq.y, R * 0.16);
-      dg.addColorStop(0, 'rgba(200,207,255,0.95)'); dg.addColorStop(0.25, 'rgba(137,149,255,0.5)'); dg.addColorStop(1, 'rgba(88,101,242,0)');
+      dg.addColorStop(0, 'rgba(255,248,200,0.95)'); dg.addColorStop(0.25, 'rgba(255,216,77,0.55)'); dg.addColorStop(1, 'rgba(255,216,77,0)');
       ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(dq.x, dq.y, R * 0.16, 0, 7); ctx.fill();
       var ph = reduceMotion ? 0.4 : (time % 1.8) / 1.8;
-      ctx.strokeStyle = 'rgba(200,207,255,' + (0.7 * (1 - ph)).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.9 * (1 - ph)).toFixed(3) + ')';
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(dq.x, dq.y, R * (0.03 + 0.1 * ph), 0, 7); ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(dq.x, dq.y, R * 0.022, 0, 7); ctx.fill();
 
       // label
       var fs = Math.max(11, Math.round(S * 0.023));
-      ctx.font = '700 ' + fs + 'px Inter, system-ui, sans-serif';
+      ctx.font = '800 ' + fs + 'px Nunito, "Segoe UI", system-ui, sans-serif';
       var label = dest.name.toUpperCase();
       var tw = ctx.measureText(label).width + fs * 1.5;
       var th2 = fs * 2.0;
       var lx = Math.min(Math.max(dq.x + R * 0.07, 6), S - tw - 6);
       var ly = Math.min(Math.max(dq.y - R * 0.2, 6), S - th2 - 6);
-      ctx.strokeStyle = 'rgba(242,243,245,0.6)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(dq.x + R * 0.012, dq.y - R * 0.012); ctx.lineTo(lx + 8, ly + th2); ctx.stroke();
-      ctx.fillStyle = '#F2F3F5';
+      ctx.save();
+      ctx.shadowColor = 'rgba(11,80,150,0.45)'; ctx.shadowBlur = fs * 0.8; ctx.shadowOffsetY = fs * 0.2;
+      g = ctx.createLinearGradient(0, ly, 0, ly + th2);
+      g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#D4F0FF');
+      ctx.fillStyle = g;
       ctx.beginPath();
       if (ctx.roundRect) { ctx.roundRect(lx, ly, tw, th2, th2 / 2); } else { ctx.rect(lx, ly, tw, th2); }
       ctx.fill();
-      ctx.fillStyle = '#1E1F22';
+      ctx.restore();
+      ctx.fillStyle = '#0B3D63';
       ctx.textBaseline = 'middle';
       ctx.fillText(label, lx + fs * 0.75, ly + th2 / 2 + 0.5);
     }
@@ -580,8 +622,8 @@ function aviLationGlobe() {
         ctx.globalAlpha = planeAlpha;
         ctx.translate(pc.x, pc.y);
         ctx.rotate(ang);
-        ctx.shadowColor = 'rgba(88,101,242,0.95)'; ctx.shadowBlur = S * 0.02;
-        ctx.fillStyle = '#F2F3F5';
+        ctx.shadowColor = 'rgba(11,80,150,0.7)'; ctx.shadowBlur = S * 0.014;
+        ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
         ctx.moveTo(30 * k2, 0); ctx.quadraticCurveTo(26 * k2, -3.2 * k2, 16 * k2, -3.4 * k2);
         ctx.lineTo(-2 * k2, -3.6 * k2); ctx.lineTo(-12 * k2, -26 * k2); ctx.lineTo(-18 * k2, -26 * k2); ctx.lineTo(-14 * k2, -3.8 * k2);
@@ -591,7 +633,7 @@ function aviLationGlobe() {
         ctx.lineTo(16 * k2, 3.4 * k2); ctx.quadraticCurveTo(26 * k2, 3.2 * k2, 30 * k2, 0);
         ctx.closePath(); ctx.fill();
         ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(88,101,242,0.55)';
+        ctx.fillStyle = 'rgba(31,155,235,0.7)';
         ctx.beginPath(); ctx.ellipse(18 * k2, 0, 5 * k2, 1.6 * k2, 0, 0, 7); ctx.fill();
         ctx.restore();
       }
