@@ -95,9 +95,9 @@ function aviLationGlobe() {
     '.hero-image.has-globe::before,.hero-image.has-globe>img{display:none!important}' +
     '.hero-image.has-globe>canvas{position:relative;display:block;width:100%;height:100%}' +
     '.hero-image.has-globe .globe-chips{position:absolute;left:0;right:0;bottom:-6px;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}' +
-    '.globe-chips button{font:800 .8rem/1 Nunito,"Segoe UI",system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(11,111,184,.35);background:linear-gradient(180deg,#fff,rgba(205,238,255,.85));color:#0B3D63;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 3px 10px -2px rgba(11,111,184,.35);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}' +
-    '.globe-chips button:hover{border-color:#2EE6D6;transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 8px 16px -4px rgba(46,230,214,.7)}' +
-    '.globe-chips button[aria-pressed="true"]{background:linear-gradient(180deg,#B6F061 0%,#52B72C 48%,#2E8F1E 52%,#55C22F 100%);border-color:#3B8C1B;color:#fff;text-shadow:0 1px 2px rgba(10,70,10,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 16px rgba(126,211,33,.65)}' +
+    '.globe-chips button{font:800 .8rem/1 Nunito,"Segoe UI",system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:2px solid #FFFFFF;background:#FFFFFF;color:#3558E8;cursor:pointer;box-shadow:0 3px 10px -2px rgba(11,111,184,.25);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}' +
+    '.globe-chips button:hover{border-color:#FFFFFF;transform:translateY(-2px);box-shadow:0 8px 16px -4px rgba(255,255,255,.35)}' +
+    '.globe-chips button[aria-pressed="true"]{background:transparent;border-color:#FFFFFF;color:#FFFFFF;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}' +
     '.globe-chips button:focus-visible{outline:3px solid rgba(46,230,214,.8);outline-offset:2px}' +
     '@media(max-width:640px){.globe-chips{gap:6px}.globe-chips button{padding:7px 12px;font-size:.74rem}}' +
     /* scroll plane */
@@ -202,7 +202,7 @@ function aviLationGlobe() {
   var cam = vec(state.dest.lon, state.dest.lat);
   var routeStart = 0;
   var curTime = 0;
-  var SPIN_SPEED = 0.2;      // radians per second of idle rotation (about 31 s per full turn)
+  var SPIN_SPEED = 0.3;      // radians per second of idle rotation (about 31 s per full turn)
   var SPIN_TILT = 20 * DEG;  // how far the north pole leans toward the viewer
   var spinLon = 0;
   var focusUntil = CYCLE * 1.1;   // first flight Manila to Singapore is shown, then the globe spins
