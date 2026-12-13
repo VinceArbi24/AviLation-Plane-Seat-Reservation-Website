@@ -37,6 +37,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault(); clear();
+    if (window.AviLation && !window.AviLation.requireLogin('Log in or sign up to search and book a flight.', 'booking.html')) { return; }
     var a = F.find(fromI.value), b = F.find(toI.value), date = dateI.value, n = parseInt(paxI.value, 10);
     if (!a || !b) { return say('Pick both cities from the dropdown list.', 'error'); }
     if (a === b) { return say('Departure and destination are the same. Choose two different places.', 'error'); }
